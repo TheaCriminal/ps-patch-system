@@ -12,13 +12,11 @@
 #include <sys/stat.h>
 #include <stdint.h>
 #include <errno.h>
-#include <time.h>
 #include <stddef.h>
 
 #include "../shared/server_data.h"
 #include "../shared/macro.h"
 #include "../shared/file.h"
-#include "../shared/notify.h"
 
 #include <generated/icon0_png.inc.h>
 #include <generated/icon0_patch_png.inc.h>
@@ -32,13 +30,6 @@
 extern int sceAppInstUtilInitialize(void);
 extern int sceAppInstUtilAppInstallAll(void*);
 extern int sceAppInstUtilAppUnInstall(const char*);
-
-static long now_ms(void)
-{
-    struct timespec t = {};
-    clock_gettime(CLOCK_MONOTONIC, &t);
-    return (long)t.tv_sec * 1000 + t.tv_nsec / 1000000;
-}
 
 static int install_app(const char* title_id, const char* dir)
 {
@@ -55,9 +46,6 @@ static int install_app(const char* title_id, const char* dir)
     {
         return sceAppInstUtilAppInstallTitleDir(title_id, dir, 0);
     }
-
-    // the slower fallback, worth knowing about
-    notify("shortcut: using AppInstallAll\n");
     return sceAppInstUtilAppInstallAll(0);
 }
 
@@ -123,14 +111,11 @@ static int install_shortcut(const char* title_id, const char* url, const char* f
     {
         return 0;
     }
-    notify("shortcut update: found %d, icon ok %d, background ok %d\n", installed, icon_ok, background_ok);
 
-    const long t_start = now_ms();
     if (sceAppInstUtilInitialize())
     {
         return 0;
     }
-    const long t_init = now_ms();
 
     if (installed)
     {
@@ -141,8 +126,6 @@ static int install_shortcut(const char* title_id, const char* url, const char* f
         }
         sleep(3);
     }
-
-    const long t_removed = now_ms();
 
     // a folder left over from an earlier install is fine
     snprintf_clear(d.path, _countof_1(d.path), "/user/app/%s", title_id);
@@ -214,11 +197,7 @@ static int install_shortcut(const char* title_id, const char* url, const char* f
             }
         }
     }
-    const long t_written = now_ms();
-    const int result = install_app(title_id, "/user/app/");
-    notify("shortcut ms: start service %ld, remove %ld, write %ld, register %ld\n",
-           t_init - t_start, t_removed - t_init, t_written - t_removed, now_ms() - t_written);
-    return result;
+    return install_app(title_id, "/user/app/");
 }
 
 #if !defined(WEB_PORT)
