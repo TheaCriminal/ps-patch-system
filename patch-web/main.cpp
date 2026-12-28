@@ -1151,7 +1151,7 @@ struct patch_web_context
                 case sid("/"):
                 case sid("/index.html"):
                 {
-                    std::string target = dirs.empty() ? "/settings" : ("/" + dirs.front().filename().string());
+                    const std::string target = "/settings";
                     std::ostringstream redir;
                     redir << "HTTP/1.1 302 Found\r\nLocation: " << target
                           << "\r\nContent-Length: 0\r\nConnection: close\r\n\r\n";
