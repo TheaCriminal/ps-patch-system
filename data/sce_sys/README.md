@@ -9,9 +9,3 @@
   - "Electrical tape" (https://sketchfab.com/3d-models/electrical-tape-5b27071046ba45deace04fd5a494a859) by Hxnterr is licensed under Creative Commons Attribution (http://creativecommons.org/licenses/by/4.0/).
   - "Playstation 4 Pro" (https://sketchfab.com/3d-models/playstation-4-pro-b99fda6d86e2436c96d62b97a33d1120) by Sean Eisenhardt is licensed under Creative Commons Attribution (http://creativecommons.org/licenses/by/4.0/).
   - "PS5" (https://sketchfab.com/3d-models/ps5-d788de3735964151a3e24fd59c0f1956) by rtql8d is licensed under Creative Commons Attribution (http://creativecommons.org/licenses/by/4.0/).
-
-## Pic
-
-### Credits
-
-(https://github.com/ps5-payload-dev/plutotv/blob/b6d8f3eb84be525c6d06f46168d80f1c746c86b3/sce_sys/pic1.png) by john-tornblom
