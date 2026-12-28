@@ -19,6 +19,7 @@
 
 #include <generated/icon0_png.inc.h>
 #include <generated/icon0_patch_png.inc.h>
+#include <generated/pic1_png.inc.h>
 
 // must be in this order
 #pragma comment(lib, "SceIpmi")
@@ -133,7 +134,16 @@ static int install_shortcut(const char* title_id, const char* url, const char* f
     }
     if (pImg->m_pic0 && pImg->m_pic0_len)
     {
-        return -1;
+        // pic0 is the home screen background, pic1 the launch screen
+        static const char* const names[] = {"pic0.png", "pic1.png"};
+        for (size_t i = 0; i < sizeof(names) / sizeof(names[0]); i++)
+        {
+            snprintf_clear(d.path, _countof_1(d.path), "/user/app/%s/sce_sys/%s", title_id, names[i]);
+            if (install_file(d.path, pImg->m_pic0, pImg->m_pic0_len))
+            {
+                return -1;
+            }
+        }
     }
     return install_app(title_id, "/user/app/");
 }
@@ -147,6 +157,8 @@ int install_launcher(void)
     const img_data icon = {
         .m_icon0 = icon0_patch_png_data,
         .m_icon0_len = sizeof(icon0_patch_png_data),
+        .m_pic0 = pic1_png_data,
+        .m_pic0_len = sizeof(pic1_png_data),
     };
     return install_shortcut("ILNY26228", "http://127.0.0.1:" xstr(WEB_PORT), "Patch Manager", &icon);
 }
