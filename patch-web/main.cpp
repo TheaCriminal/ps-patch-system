@@ -281,6 +281,28 @@ struct patch_web_context
         doc.save_file(sp.string().c_str(), "  ");
     }
 
+    // first boot: write every global setting with its default, never touch an existing file
+    void create_default_settings() const
+    {
+        const fs::path sp = global_settings_path();
+        std::error_code ec;
+        if (fs::exists(sp, ec) || ec)
+        {
+            return;
+        }
+
+        pugi::xml_document doc;
+        auto settings = doc.append_child("Settings");
+        for (const auto& se : settings_registry)
+        {
+            settings.append_attribute(se.field.c_str()).set_value(se.default_value.c_str());
+        }
+        if (!doc.save_file(sp.string().c_str(), "  "))
+        {
+            printf("failed to create %s\n", sp.string().c_str());
+        }
+    }
+
     static std::string http_resp(int code, const char* ctype, const std::string& body)
     {
         const char* status = code == 200   ? "OK"
@@ -1222,9 +1244,9 @@ struct patch_web_context
 
     void add_settings()
     {
+        add_setting("pop_up_browser", "Pop Up Browser", "Automatically opens the browser when injecting the payload", SettingType::Bool, "1");
         add_setting("apply_patch_diagnostic", "Patch Diagnostic", "Enable verbose notification during patching process", SettingType::Bool, "0");
         add_setting("apply_120hz_videoout", "Patch VideoOut for 120hz", "Patches libSceVideoOut for 120hz", SettingType::Bool, "0");
-        add_setting("pop_up_browser", "Pop Up Browser", "Automatically opens the browser when injecting the payload", SettingType::Bool, "1");
     }
 
     void run(const std::string& root, int p)
@@ -1232,6 +1254,7 @@ struct patch_web_context
         patches_root = root;
         port = p;
         add_settings();
+        create_default_settings();
 
         while (true)
         {
