@@ -27,6 +27,7 @@ embed_files(${PROJECT_NAME}
     ../data/sce_sys/icon0.png
     ../data/sce_sys/icon0_patch.png
     ../data/sce_sys/pic1.png
+    ../data/sce_sys/pic0.dds
 )
 endif()
 
