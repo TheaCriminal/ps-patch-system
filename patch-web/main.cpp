@@ -8,7 +8,6 @@
 #include <thread>
 #include <vector>
 #include <algorithm>
-#include <chrono>
 
 #include <arpa/inet.h>
 #include <netinet/in.h>
@@ -167,13 +166,6 @@ extern "C"
 int sceUserServiceInitialize(void*);
 int sceUserServiceTerminate(void);
 int sceSystemServiceLaunchWebBrowser(const char* uri, void*);
-}
-
-// startup timing, to see where the delay before the browser is
-static const auto g_start = std::chrono::steady_clock::now();
-static long ms_since_start()
-{
-    return (long)std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now() - g_start).count();
 }
 
 struct patch_web_context
@@ -1305,9 +1297,7 @@ struct patch_web_context
             if (!shown && pop_up_browser_enabled())
             {
                 sceUserServiceInitialize(0);
-                notify(ELF_NAME ": opening browser at %ld ms\n", ms_since_start());
                 sceSystemServiceLaunchWebBrowser(url, 0);
-                printf("browser call returned at %ld ms\n", ms_since_start());
                 shown = true;
             }
 
@@ -1345,7 +1335,6 @@ static void install_shortcut()
 {
 #if defined(__PROSPERO__)
     install_launcher();
-    notify(ELF_NAME ": shortcut check done at %ld ms\n", ms_since_start());
 #endif
 }
 
