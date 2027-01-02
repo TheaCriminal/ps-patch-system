@@ -205,6 +205,7 @@ static void patchUpdateCheck(patch_frame_context* frame, const dynlib_info* obj,
     static const struct pattern_entry patterns[] = {
         {"55 48 89 e5 41 57 41 56 41 55 41 54 53 48 83 ec ? 4c 8b 35 ? ? ? ? 4c 8d 2d ? ? ? ?"},             // 5.50
         {"55 48 89 e5 41 57 41 56 41 55 41 54 53 48 83 ec ? 4c 8b 2d ? ? ? ? 48 89 55 ? 4c 8d 35 ? ? ? ?"},  // 11.60-13.60
+        {"55 48 89 e5 41 57 41 56 41 55 41 54 53 48 83 ec ? 4c 8b 3d ? ? ? ? 48 89 55 ? 4c 8d 35 ? ? ? ?"},  // 14.00
     };
     const ssize_t idx = find_cached_or_scan(pid, mapbase, mapsize, FUNC_N(0), patterns, _countof(patterns), patch_buf, _countof_1(patch_buf), &sfo_backup, sizeof(sfo_backup), sizeof(sfo_backup.bytes), &timeout_branch, NULL);
     debugf("preLaunchCheck: %lx\n", timeout_branch);
